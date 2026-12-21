@@ -48,6 +48,30 @@
 
   <profiles>
     <profile>
+      <id>jdk-9</id>
+      <activation>
+        <jdk>[9,10)</jdk>
+      </activation>
+      <!-- JDK 9's ZIP reader rejects the zero month in byte-buddy-agent 1.12.19. -->
+      <properties>
+        <byte-buddy.version>1.12.23</byte-buddy.version>
+      </properties>
+      <dependencyManagement>
+        <dependencies>
+          <dependency>
+            <groupId>net.bytebuddy</groupId>
+            <artifactId>byte-buddy</artifactId>
+            <version>${byte-buddy.version}</version>
+          </dependency>
+          <dependency>
+            <groupId>net.bytebuddy</groupId>
+            <artifactId>byte-buddy-agent</artifactId>
+            <version>${byte-buddy.version}</version>
+          </dependency>
+        </dependencies>
+      </dependencyManagement>
+    </profile>
+    <profile>
       <id>jdk9-plus</id>
       <activation>
         <jdk>[9,)</jdk>
