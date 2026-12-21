@@ -11,11 +11,18 @@ permissions:
 
 jobs:
   verify:
-    name: Verify on JDK ${{ matrix.java }}
+    name: JDK ${{ matrix.java }} / Mockito ${{ matrix.mockito }}
     strategy:
       fail-fast: false
       matrix:
-        java: ['8', '9', '17']
+        include:
+          - { java: '8',  mockito: '4.11.0' }
+          - { java: '9',  mockito: '4.11.0' }
+          - { java: '11', mockito: '4.11.0' }
+          - { java: '17', mockito: '4.11.0' }
+          - { java: '11', mockito: '5.25.0' }
+          - { java: '17', mockito: '5.25.0' }
+          - { java: '21', mockito: '5.25.0' }
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
@@ -25,4 +32,13 @@ jobs:
           java-version: ${{ matrix.java }}
           cache: maven
       - name: Build and run tests
-        run: mvn --batch-mode --no-transfer-progress verify
+        run: >-
+          mvn --batch-mode --no-transfer-progress
+          -Dmockito.version=${{ matrix.mockito }} clean verify
+      - name: Save Surefire reports
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: surefire-jdk-${{ matrix.java }}-mockito-${{ matrix.mockito }}
+          path: target/surefire-reports/TEST-*.xml
+          if-no-files-found: warn
