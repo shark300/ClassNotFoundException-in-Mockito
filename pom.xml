@@ -14,6 +14,7 @@
   <properties>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <maven.compiler.release>8</maven.compiler.release>
+    <mockito.version>4.11.0</mockito.version>
   </properties>
 
   <dependencies>
@@ -21,13 +22,13 @@
       <groupId>junit</groupId>
       <artifactId>junit</artifactId>
       <scope>test</scope>
-      <version>4.13.1</version>
+      <version>4.13.2</version>
     </dependency>
     <dependency>
       <groupId>org.mockito</groupId>
       <artifactId>mockito-core</artifactId>
       <scope>test</scope>
-      <version>4.11.0</version>
+      <version>${mockito.version}</version>
     </dependency>
   </dependencies>
 
@@ -72,18 +73,16 @@
       </dependencyManagement>
     </profile>
     <profile>
-      <id>jdk9-plus</id>
+      <id>jdk-9-plus</id>
       <activation>
         <jdk>[9,)</jdk>
       </activation>
       <properties>
         <maven.compiler.release>${java.specification.version}</maven.compiler.release>
-        <!-- Mockito 1.x uses CGLIB to access ClassLoader.defineClass. -->
-        <argLine>--add-opens=java.base/java.lang=ALL-UNNAMED</argLine>
       </properties>
     </profile>
     <profile>
-      <id>before-var</id>
+      <id>jdk-pre-10</id>
       <activation>
         <jdk>(,10)</jdk>
       </activation>
