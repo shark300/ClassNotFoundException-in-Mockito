@@ -23,6 +23,7 @@ jobs:
           - { java: '11', mockito: '5.25.0' }
           - { java: '17', mockito: '5.25.0' }
           - { java: '21', mockito: '5.25.0' }
+          - { java: '25', mockito: '5.25.0' }
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
